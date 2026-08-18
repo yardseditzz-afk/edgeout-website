@@ -3,411 +3,137 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>EDGE&OUT | Cricket Community</title>
+<title>RU$H∆L | Website Maker</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    background: #080b10;
-    color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: #050505;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 }
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: rgba(8,11,16,0.95);
-    border-bottom: 1px solid #222;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.container {
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  padding: 35px 25px;
+  border: 1px solid #292929;
+  border-radius: 25px;
+  background: #101010;
+  box-shadow: 0 0 40px rgba(255,255,255,0.08);
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: #ff7a00;
-}
-
-nav a {
-    color: #ddd;
-    text-decoration: none;
-    margin-left: 20px;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: #ff7a00;
-}
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    padding: 70px 7%;
-    background:
-        radial-gradient(circle at 80% 30%, #ff7a0030, transparent 30%),
-        radial-gradient(circle at 20% 70%, #00a86b20, transparent 30%);
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.badge {
-    display: inline-block;
-    padding: 8px 15px;
-    border: 1px solid #ff7a00;
-    border-radius: 30px;
-    color: #ff9a3d;
-    font-size: 13px;
-    margin-bottom: 20px;
+  width: 90px;
+  height: 90px;
+  margin: auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  background: white;
+  color: black;
 }
 
 h1 {
-    font-size: clamp(45px, 8vw, 85px);
-    line-height: .95;
-    margin-bottom: 25px;
+  margin-top: 20px;
+  font-size: 32px;
 }
 
-h1 span {
-    color: #ff7a00;
+.tagline {
+  color: #aaa;
+  margin-top: 8px;
 }
 
-.hero p {
-    color: #aaa;
-    font-size: 18px;
-    line-height: 1.6;
-    max-width: 600px;
+.description {
+  margin: 25px 0;
+  line-height: 1.6;
+  color: #ddd;
 }
 
-.buttons {
-    margin-top: 30px;
+.services {
+  text-align: left;
+  margin: 20px 0;
 }
 
-.btn {
-    display: inline-block;
-    padding: 14px 24px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-right: 10px;
-    margin-bottom: 10px;
+.service {
+  background: #181818;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid #292929;
 }
 
-.primary {
-    background: #ff7a00;
-    color: white;
+.contact {
+  display: block;
+  text-decoration: none;
+  background: white;
+  color: black;
+  padding: 16px;
+  border-radius: 14px;
+  font-weight: bold;
+  margin-top: 25px;
 }
 
-.secondary {
-    border: 1px solid #444;
-    color: white;
-}
-
-section {
-    padding: 70px 7%;
-}
-
-.section-title {
-    font-size: 35px;
-    margin-bottom: 35px;
-}
-
-.section-title span {
-    color: #ff7a00;
-}
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: #11161d;
-    border: 1px solid #242a32;
-    border-radius: 15px;
-    padding: 25px;
-}
-
-.card:hover {
-    border-color: #ff7a00;
-    transform: translateY(-3px);
-    transition: .2s;
-}
-
-.card h3 {
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #999;
-    line-height: 1.5;
-}
-
-.match {
-    border-left: 4px solid #ff7a00;
-}
-
-.match-time {
-    color: #ff9a3d;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.team {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 8px 0;
-}
-
-.vs {
-    color: #777;
-    font-size: 13px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-}
-
-.stat {
-    text-align: center;
-    padding: 25px;
-    background: #11161d;
-    border-radius: 15px;
-    border: 1px solid #242a32;
-}
-
-.stat h2 {
-    color: #ff7a00;
-    font-size: 35px;
-}
-
-.stat p {
-    color: #999;
-    margin-top: 5px;
-}
-
-.notice {
-    background: linear-gradient(135deg, #ff7a0018, #00a86b12);
-    border: 1px solid #ff7a0055;
-    border-radius: 18px;
-    padding: 30px;
+.contact:hover {
+  background: #ddd;
 }
 
 footer {
-    text-align: center;
-    padding: 40px 20px;
-    border-top: 1px solid #222;
-    color: #777;
-}
-
-footer strong {
-    color: #ff7a00;
-}
-
-@media(max-width:700px) {
-    nav {
-        display: none;
-    }
-
-    .hero {
-        min-height: 75vh;
-    }
+  margin-top: 25px;
+  color: #666;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">EDGE<span>&</span>OUT</div>
+<div class="container">
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#tournaments">Tournaments</a>
-        <a href="#matches">Matches</a>
-        <a href="#stats">Stats</a>
-    </nav>
-</header>
+  <div class="logo">R</div>
 
-<section class="hero" id="home">
-    <div class="hero-content">
+  <h1>RU$H∆L</h1>
 
-        <div class="badge">🏏 CRICKET COMMUNITY</div>
+  <p class="tagline">WEBSITE MAKER 💻</p>
 
-        <h1>
-            PLAY.<br>
-            COMPETE.<br>
-            <span>DOMINATE.</span>
-        </h1>
+  <p class="description">
+    Need a website for your brand, business or personal profile?
+    <br>
+    I'll help you create a modern and mobile-friendly website.
+  </p>
 
-        <p>
-            Welcome to EDGE&OUT — your home for cricket tournaments,
-            competitive matches, player stats and unforgettable moments.
-        </p>
+  <div class="services">
+    <div class="service">🌐 Custom Websites</div>
+    <div class="service">📱 Mobile Friendly Design</div>
+    <div class="service">⚡ Modern & Clean UI</div>
+    <div class="service">🎨 Custom Design</div>
+  </div>
 
-        <div class="buttons">
-            <a class="btn primary" href="#tournaments">View Tournaments</a>
-            <a class="btn secondary" href="#matches">Upcoming Matches</a>
-        </div>
+  <a class="contact"
+     href="https://t.me/yourklass"
+     target="_blank">
+     📩 CONTACT RU$H∆L
+  </a>
 
-    </div>
-</section>
+  <footer>
+    © 2026 RU$H∆L • Website Maker
+  </footer>
 
-<section id="tournaments">
-
-    <h2 class="section-title">🔥 Current <span>Tournament</span></h2>
-
-    <div class="notice">
-        <h2>🇮🇳 Independence Week Series</h2>
-        <br>
-        <p>
-            A special cricket series celebrating India's Independence Week.
-            Follow the matches, results and player performances here.
-        </p>
-    </div>
-
-</section>
-
-<section id="matches">
-
-    <h2 class="section-title">📅 Upcoming <span>Matches</span></h2>
-
-    <div class="card-grid">
-
-        <div class="card match">
-            <div class="match-time">17 AUGUST • 7:30 PM</div>
-
-            <div class="team">🇮🇳 Azadi.exe</div>
-            <div class="vs">VS</div>
-            <div class="team">🇮🇳 Freedom.exe</div>
-        </div>
-
-        <div class="card match">
-            <div class="match-time">NEXT MATCH • TBA</div>
-
-            <div class="team">🏏 Team A</div>
-            <div class="vs">VS</div>
-            <div class="team">🏏 Team B</div>
-        </div>
-
-    </div>
-
-</section>
-
-<section id="stats">
-
-    <h2 class="section-title">📊 Tournament <span>Stats</span></h2>
-
-    <div class="stats">
-
-        <div class="stat">
-            <h2>4</h2>
-            <p>Total Matches</p>
-        </div>
-
-        <div class="stat">
-            <h2>2</h2>
-            <p>Teams</p>
-        </div>
-
-        <div class="stat">
-            <h2>🏆</h2>
-            <p>Final Coming</p>
-        </div>
-
-        <div class="stat">
-            <h2>∞</h2>
-            <p>Cricket Moments</p>
-        </div>
-
-    </div>
-
-</section>
-
-<section>
-
-    <h2 class="section-title">🏆 Player <span>Leaderboard</span></h2>
-
-    <div class="card-grid">
-
-        <div class="card">
-            <h3>🟠 Orange Cap</h3>
-            <p>Top Run Scorer</p>
-            <br>
-            <strong>Coming Soon</strong>
-        </div>
-
-        <div class="card">
-            <h3>🟣 Purple Cap</h3>
-            <p>Top Wicket Taker</p>
-            <br>
-            <strong>Coming Soon</strong>
-        </div>
-
-        <div class="card">
-            <h3>⭐ Player of the Match</h3>
-            <p>Best performer</p>
-            <br>
-            <strong>Coming Soon</strong>
-        </div>
-
-    </div>
-
-</section>
-
-<section>
-
-    <div class="notice">
-
-        <h2>📢 Join EDGE&OUT</h2>
-
-        <br>
-
-        <p>
-            Follow us for tournament announcements, match updates,
-            results and cricket content.
-        </p>
-
-        <div class="buttons">
-
-            <a class="btn primary"
-               href="https://t.me/Yourklass"
-               target="_blank">
-               Telegram
-            </a>
-
-            <a class="btn secondary"
-               href="#"
-               target="_blank">
-               Instagram
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    © 2026 <strong>EDGE&OUT</strong> • Cricket. Competition. Community.
-</footer>
+</div>
 
 </body>
-  </html>
+</html>
